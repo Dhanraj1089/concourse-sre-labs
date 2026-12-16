@@ -1,0 +1,29 @@
+
+jobs:
+  - name: hello-world-job
+    plan:
+      - task: hello-world-task
+        config:
+          platform: linux
+
+          image_resource:
+            type: registry-image
+            source:
+              repository: busybox
+              tag: latest
+
+          run:
+            path: sh
+            args:
+              - -exc
+              - |
+                echo "================================"
+                echo "Hello from my first Concourse pipeline!"
+                echo "================================"
+                echo "Checking current directory..."
+                pwd
+                echo "Checking Linux environment..."
+                uname -a
+                echo "Checking date..."
+                date
+                echo "Pipeline execution completed successfully!"
